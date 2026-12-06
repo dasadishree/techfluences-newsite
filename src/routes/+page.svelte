@@ -1,13 +1,13 @@
 <script>
     const socials = [
-        { name: 'Instagram', icon: 'ig', url: 'https://instagram.com/techfluences' },
-        { name: 'TikTok', icon: 'tt', url: 'https://tiktok.com/@techfluences' }
+        { name: 'Instagram', src: '/images/socials/instagram.png', icon: 'ig', url: 'https://instagram.com/techfluences' },
+        { name: 'TikTok', src: '/images/socials/tiktok.webp', icon: 'tt', url: 'https://tiktok.com/@techfluences' }
     ];
 
     const navigation = [
-        { name: 'ARCHIVE', href: '/archive' },
-        { name: 'BLOGS', href: '/blogs' },
-        { name: 'VLOGS', href: '/vlogs' }
+        { name: 'ARCHIVE', href: '/archive', image: '/images/icons/camera.png' },
+        { name: 'BLOGS', href: '/blogs', image: '/images/icons/pencil.png'},
+        { name: 'VLOGS', href: '/vlogs', image: '/images/icons/hourglass.webp'}
     ];
 </script>
 
@@ -19,67 +19,56 @@
     />
 </svelte:head>
 
-<header class="header">
-    <div class="header-inner">
-        <a href="/" class="brand">
-            <div class="brand-icon">✳</div>
-            <div>
-                <h1>techfluences</h1>
-                <p>adishree's blog <span>→</span> see my personal site</p>
-            </div>
-        </a>
-    </div>
-</header>
-
 <main>
-    <section class="intro">
-        <div class="intro-copy">
-            <p class="eyebrow">about / intro</p>
-            <h2>hi techfluencers!! <span>✳</span></h2>
-            <p class="description">
-                Techfluences started as a youth organization to create educational tech-related content, but since then, it's turned into a more personal outlet for me to vlog and share my experiences to a digital world!
-            </p>
-        </div>
-
-        <div class="socials">
-            <span>find me at @techfluences on social media</span>
-            {#each socials as social}
-                <a href={social.url} target="_blank" rel="noreferrer" aria-label={social.name}>
-                    {social.icon === 'ig' ? '◎' : '♪'}
+    <div class="content">
+        <div class="top-bubble">
+            <div class="bubble-header">
+                <a href="/" class="brand">
+                    <div class="brand-icon">✳</div>
+                    <div>
+                        <h1>techfluences</h1>
+                        <p>adishree's blog <span>→</span> see my personal site</p>
+                    </div>
                 </a>
-            {/each}
-            <strong>@techfluences</strong>
-        </div>
-    </section>
 
-    <section class="navigation">
-        <p class="section-label">CONTENT</p>
-        <div class="nav-grid">
-            {#each navigation as item, i}
-            <a class="nav-card card-{i + 1}" href={item.href}>
-                <div class="card-number">0{i+1}</div>
-                <div class="card-bottom">
-                    <h3>{item.name.toLowerCase()}</h3>
-                    <span>explore →</span>
+                <div class="socials">
+                    <span>find me at @techfluences on social media</span>
+                    {#each socials as social}
+                        <a href={social.url} target="_blank" rel="noreferrer" aria-label={social.name}>
+                            <img src={social.src} alt=""/>
+                        </a>
+                    {/each}
+                    <strong>@techfluences</strong>
                 </div>
-            </a>
-            {/each}
+            </div>
+
+            <div class="bubble-intro">
+                <p class="eyebrow">about / intro</p>
+                <h2>hi techfluencers!! <span>✳</span></h2>
+                <p class="description">
+                    Techfluences started as a youth organization to create educational tech-related content, but since then, it's turned into a more personal outlet for me to vlog and share my experiences to a digital world!
+                </p>
+            </div>
         </div>
-    </section>
+
+        <section class="navigation">
+            <div class="nav-grid">
+                {#each navigation as item, i}
+                <a class="nav-card card-{i + 1}" href={item.href}>
+                    <div class="card-number">0{i+1}</div>
+                    <img class="card-icon" src={item.image} alt=""/>
+                    <div class="card-bottom">
+                        <h3>{item.name.toLowerCase()}</h3>
+                        <span>explore →</span>
+                    </div>
+                </a>
+                {/each}
+            </div>
+        </section>
+    </div>
 </main>
 
 <style>
-    .header{
-        background: #d6e5f8;
-        padding: 22px 7%;
-    }
-    .header-inner{
-        max-width: 1200px;
-        margin: auto;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
     .brand{
         display: flex;
         align-items: center;
@@ -115,33 +104,48 @@
         color: #52799d;
     }
     main{
-        max-width: 1200px;
+        position: relative;
+        isolation: isolate;
+        width: 100%;
         margin: auto;
         padding: 65px 7%;
     }
-    .intro{
+    main::before{
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url('/images/background/spiral.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 0.25;
+        z-index: -1;
+        pointer-events: none;
+    }
+    .bubble-header{
         display: flex;
         justify-content: space-between;
-        align-items: end;
+        align-items: center;
         gap: 30px;
-        padding-bottom: 50px;
-        border-bottom: 1px solid #e8dfd4;
+        padding-bottom: 28px;
+        border-bottom: 1px solid #eee9e2;
     }
-    .eyebrow, .section-label{
+    .bubble-intro {
+        padding-top: 28px;
+    }
+    .bubble-intro h2{
+        font-family: "Instrument Sans", sans-serif;
+        font-size: 50px;
+        color: #3676a9;
+        margin: 0;
+        font-weight: 800;
+        letter-spacing: -1.8px;
+    }
+    .eyebrow {
         font-size: 10px;
         letter-spacing: 2px;
         font-weight: 700;
         color: #a18d7d;
-    }
-    .intro h2{
-        font-family: "Instrument Serif", serif;
-        font-size: clamp(55px, 8vw, 90px);
-        font-weight: 400;
-        margin: 12px 0;
-        letter-spacing: -2px;
-    }
-    .intro h2 span{
-        color: #e9a6b4;
     }
     .description{
         max-width: 480px;
@@ -170,6 +174,11 @@
         place-items: center;
         font-size: 20px;
         transition: 0.2s;
+    }
+    .socials a img{
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
     }
     .socials a:hover{
         background: #d6e5f8;
@@ -220,13 +229,30 @@
     .card-bottom span{
         font-size: 11px;
     }
+    .card-icon{
+        width: 90px;
+        height: 90px;
+        object-fit: contain;
+        align-self: center;
+        transition: transform 0.3s ease;
+    }
+    .nav-card:hover .card-icon{
+        animation: wiggle 0.5s ease-in-out;
+    }
+    .content{
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    @keyframes wiggle{
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(-12deg); }
+        50% { transform: rotate(10deg); }
+        75% { transform: rotate(-6deg); }
+    }
+
     @media(max-width: 650px) {
         main{
             padding: 40px 6%;
-        }
-        .intro{
-            align-items: start;
-            flex-direction: column;
         }
         .nav-grid{
             grid-template-columns: 1fr;
@@ -236,6 +262,16 @@
         }
         .header-note{
             display: none;
+        }
+        .top-bubble{
+            padding: 25px;
+        }
+        .bubble-header{
+            align-items: flex-start;
+            flex-direction: column;
+        }
+        .bubble-intro h2{
+            font-size: 36px;
         }
     }
 </style>

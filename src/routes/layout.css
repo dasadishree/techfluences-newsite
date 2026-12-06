@@ -1,7 +1,7 @@
-/* find a font to import later */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
 
 :root{
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Instrument Sans', sans-serif;
     color: #30323b;
     background: #fffaf5;
     font-synthesis: none;
