@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+.archive-page{
+    min-height: 100vh;
+    padding: 30px 5%;
+    font-family: "Instrument Sans", sans-serif;
+    background: linear-gradient(
+        135deg,
+        #a9c5f5 0%,
+        #789bd7 48%,
+        #a6bff0 100%
+    );
+}
+.archive-content{
+    max-width: 1500px;
+    margin: 0 auto;
+}
+.archive-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 25px;
+    margin-bottom: 55px;
+    background: rgba(232, 241, 255, 0.75);
+    border-radius: 18px;
+}
+.brand{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #0876b7;
+    text-decoration: none;
+}
+.brand-icon{
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #527bb9;
+    color: white; 
+    font-size: 38px;
+}
+.brand h1{
+    margin: 0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+.brand p{
+    margin: -2px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+.archive-header > h2{
+    margin: 0;
+    color: #0876b7;
+    font-size: clamp(25px, 4vw, 43px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+.archive-grid{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+.archive-card{
+    position: relative;
+    display: block;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    border-radius: 25px;
+    background: #0876b7;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(28, 65, 120, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.archive-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(28, 65, 120, 0.22);
+}
+.archive-card > img{
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.archive-card:hover > img{
+    transform: scale(1.06);
+}
+.card-overlay{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 20px;
+    background: linear-gradient(
+        to top, 
+        rgba(5, 35, 75, 0.88),
+        rgba(5, 35, 75, 0.15) 65%,
+        transparent
+    );
+    color: white;
+}
+.card-category{
+    margin-bottom: 8px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.card-overlay h3{
+    max-width: 90%;
+    margin: 0;
+    font-size: clamp(15px, 1.4vw, 21px);
+    line-height: 1.2;
+    font-weight: 700;
+}
+.card-arrow{
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    font-size: 21px;
+    opacity: 0;
+    transform: translate(-4px, 4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.archive-card:hover .card-arrow{
+    opacity: 1;
+    transform: translate(0, 0);
+}
