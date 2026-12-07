@@ -9,32 +9,110 @@ body{
     background: #f8f8fb;
 }
 .vlogs-page{
+    position: relative; 
+    isolation: isolate;
     min-height: 100vh;
-    display: grid;
-    grid-template-columns: 340px minmax(0, 1fr);
-    background: #f8f8fb;
+    width: 100%;
+    padding: 45px 7%;
 }
-
-
-.sidebar{
-    height: 100vh;
-    position: sticky;
-    top: 0;
-    padding: 30px;
-    background: #e8eef8;
+.vlogs-page::before{
+    content: '';
+    position: absolute; 
+    inset: 0;
+    background-image: url('/images/background/spiral.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.48;
+    z-index: -1;
+    pointer-events: none;
+}
+.vlogs-content{
+    max-width: 1200px;
+    height: 100%;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 20px;
+    min-height: 0;
+}
+
+.top-bubble{
+    flex-shrink: 0;
+    background: #fffefa;
+    border-radius: 22px;
+    padding: 25px 35px;
+    box-shadow: 0 8px 30px rgba(80, 80, 80, 0.07);
+    margin-bottom: 25px;
+}
+.bubble-header{
+    display: flex;
+    align-items: center;
+}
+.brand{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+}
+.brand-icon{
+    width: 55px;
+    height: 55px;
+    background: #668bbd;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 35px;
+}
+.brand h1{
+    font-size: 32px;
+    color: #3676a9;
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: -1.8px;
+}
+.brand p{
+    color: #52799d;
+    margin: 2px 0 0;
+    font-size: 12px;
+}
+.brand p span{
+    margin: 0 5px;
+}
+.vlogs-layout{
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 22px;
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+}
+
+.sidebar{
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
     overflow: hidden;
+    justify-content: space-between;
+    background: #fffefa;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 9px 30px rgba(65, 90, 120, 0.08);
 }
 .back-link{
     color: #7186a4;
     text-decoration: none;
     font-size: 12px;
+    transition: color 0.2s;
+}
+.back-link:hover{
+    color: #3676a9;
 }
 .sidebar-content{
     display: flex;
     flex-direction: column;
+    padding: 15px 0;
 }
 .eyebrow{
     font-size: 9px;
@@ -55,49 +133,28 @@ body{
     font-size: 30px;
     margin-left: 5px;
 }
+.sidebar h2{
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: -1.4px;
+    color: #3676a9;
+    margin: 0;
+    font-weight: 800;
+}
 .subtitle{
     font-size: 13px;
     line-height: 1.7;
-    color: #78849c;
-    max-width: 220px;
+    color: #81766d;
+    margin: 12px 0 25px;
 }
-
-
-
-.swirl{
-    width: 230px;
-    height: 230px;
-    margin: 25px auto;
-    border-radius: 50%;
-    position: relative;
-    display: grid;
-    place-items: center;
-    background: repeating-radial-gradient(
-        ellipse at 50% 50%,
-        #a9a5d6 0px,
-        #a9a5d6 5px,
-        #c9c5e7 7px,
-        #e8d9ec 12px,
-        #f4e5ed 17px
-    );
-    transform: rotate(-20deg);
-    box-shadow: 0 8px 25px rgba(135, 130, 180, 0.15);
+.swirl-image{
+    display: block;
+    width: 100%;
+    max-width: 205px;
+    height: 285px;
+    object-fit: contain;
+    margin: 0 auto 15px;
 }
-.swirl-inner{
-    width: 65px;
-    height: 65px;
-    background: #e8eef8;
-    border-radius: 50%;
-}
-.swirl span{
-    position: absolute;
-    color: white;
-    font-size: 30px;
-    right: 20px;
-    top: 20px;
-}
-
-
 
 .sidebar-socials{
     display: flex;
@@ -109,6 +166,7 @@ body{
     letter-spacing: 1.5px;
     color: #9a9ab0;
     font-weight: 700;
+    margin: 0 0 3px;
 }
 .sidebar-socials a{
     display: flex;
@@ -117,13 +175,13 @@ body{
     text-decoration: none;
     color: #647b9b;
     font-size: 12px;
-    padding: 9px 12px;
+    padding: 10px 12px;
     border: 1px solid rgba(120, 140, 175, 0.2);
     border-radius: 12px;
     transition: 0.2s;
 }
 .sidebar-socials a:hover{
-    background: rgba(255, 255, 255, 0.6);
+    background: #f1f5fb;
     transform: translateX(4px);
 }
 .sidebar-socials img{
@@ -141,13 +199,20 @@ body{
 }
 .sidebar-footer{
     font-size: 10px;
-    color: #9a9ab0;
+    color: #a18d7d;
+    margin: 20px 0 0;
 }
 
 
 .reels-section{
-    padding: 45px;
+    height: 100%;
     min-width: 0;
+    box-sizing: border-box;
+    overflow-y: auto;
+    background: #fffefa;
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(80, 80, 80, 0.07);
 }
 .reels-heading{
     display: flex;
@@ -167,25 +232,66 @@ body{
 .reels-heading h2 span{
     color: #d69bb3;
 }
-.reels-count{
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    color: #a0a0b2;
-}
 
 
 
 .reels-grid{
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 22px;
 }
 .reel-card{
-    min-width: 0;
+    position: relative;
+    display: block;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #eee8f5;
+    transition: transform 0.25s ease;
+}
+.reel-card:hover{
+    transform: translateY(-5px);
+}
+.reel-card img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.reel-play{
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    color: #52799d;
+    font-size: 13px;
+}
+.see-more{
+    display: block;
+    width: fit-content;
+    margin: 30px auto 0;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: #668bbd;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.2s;
+}
+.see-more:hover{
+    background: #5279a9;
+    transform: translateY(-2px);
 }
 .reel-placeholders{
-    aspect-ratio: 9 / 14;
-    border-radius: 17px;
+    aspect-ratio: 9 / 16;
+    width: 100%;
+    border-radius: 16px;
     background: linear-gradient(145deg, #dce8f7 #f1dfe9);
     display: flex;
     align-items: center;
@@ -229,7 +335,21 @@ body{
 
 @media(max-width: 750px) {
     .vlogs-page{
-        display: block;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+        isolation: isolate;
+        padding: 30px 7%;
+        box-sizing: border-box;
+    }
+    .vlogs-page::before{
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: url('/images/background/spiral.png') center / cover no-repeat;
+        opacity: 0.48;
+        z-index: -1;
+        pointer-events: none;
     }
     .sidebar{
         height: auto;
