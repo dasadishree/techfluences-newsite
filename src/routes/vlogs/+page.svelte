@@ -14,11 +14,6 @@
         }
     ];
 
-    //placeholder until i do instagrmas thing
-    const reels = Array.from({ length: 12 }, (_, i) => ({
-        id: i + 1,
-        title: `reel ${String(i + 1).padStart(2, '0')}`
-    }));
 </script>
 
 <svelte:head>
@@ -30,19 +25,26 @@
     <div class="vlogs-content">
         <header class="top-bubble">
             <div class="bubble-header">
-                <a href="/" class="brand">
-                    <div class="brand-icon">✳</div>
-                    <div>
-                        <h1>techfluences</h1>
-                        <p>adishree's blog <span>→</span> see my personal site</p>
+                <div class="brand">
+                    <a href="/" class="brand-home">
+                        <div class="brand-icon">✳</div>
+                        <div>
+                            <h1>techfluences</h1>
+                        </div>
+                    </a>
+
+                    <div class="brand-subtitle">
+                        <p>adishree's blog →</p>
+                        <a href="https://dasadishree.me" target="_blank" rel="noopener noreferrer">
+                            see my personal site
+                        </a>
                     </div>
-                </a>
+                </div>
             </div>
         </header>
 
         <div class="vlogs-layout">
             <aside class="sidebar">
-                <a href="/" class="back-link">← back home</a>
                 <div class="sidebar-content">
                     <img
                         class="swirl-image"

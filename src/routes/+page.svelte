@@ -2,8 +2,8 @@
     import './page.css';
 
     const socials = [
-        { name: 'Instagram', src: '/images/socials/instagram.png', icon: 'ig', url: 'https://instagram.com/techfluences' },
-        { name: 'TikTok', src: '/images/socials/tiktok.webp', icon: 'tt', url: 'https://tiktok.com/@techfluences' }
+        { name: 'Instagram', src: '/images/socials/instagram.png', url: 'https://instagram.com/techfluences' },
+        { name: 'TikTok', src: '/images/socials/tiktok.webp', url: 'https://tiktok.com/@techfluences' }
     ];
 
     const navigation = [
@@ -25,13 +25,21 @@
     <div class="content">
         <div class="top-bubble">
             <div class="bubble-header">
-                <a href="/" class="brand">
-                    <div class="brand-icon">✳</div>
-                    <div>
-                        <h1>techfluences</h1>
-                        <p>adishree's blog <span>→</span> see my personal site</p>
+                <div class="brand">
+                    <a href="/" class="brand-home">
+                        <div class="brand-icon">✳</div>
+                        <div>
+                            <h1>techfluences</h1>
+                        </div>
+                    </a>
+
+                    <div class="brand-subtitle">
+                        <p>adishree's blog →</p>
+                        <a href="https://dasadishree.me" target="_blank" rel="noopener noreferrer">
+                            see my personal site
+                        </a>
                     </div>
-                </a>
+                </div>
             </div>
 
             <div class="bubble-intro">

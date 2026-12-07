@@ -1,8 +1,39 @@
 .brand{
     display: flex;
     align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.brand-home{
+    display: flex;
+    align-items: center;
     gap: 14px;
     text-decoration: none;
+}
+.brand-home h1{
+    font-size: 32px;
+    color: #3676a9;
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: -1.8px;
+    transition: color 0.2s ease;
+}
+.personal-link{
+    color: #52799d;
+    font-size: 12px;
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: #0877b9;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease;
+}
+.personal-link:hover{
+    color: #0877b9;
+    text-decoration-thickness: 2px;
+}
+.brand-home:hover h1{
+    color: #668bbd;
 }
 .brand-icon{
     width: 55px;
@@ -13,21 +44,6 @@
     place-items: center;
     color: white;
     font-size: 35px;
-}
-.brand h1{
-    font-size: 32px;
-    color: #3676a9;
-    margin: 0;
-    font-weight: 800;
-    letter-spacing: -1.8px;
-}
-.brand p{
-    color: #52799d;
-    margin: 2px 0 0;
-    font-size: 12px;
-}
-.brand p span{
-    margin: 0 5px;
 }
 main{
     position: relative;

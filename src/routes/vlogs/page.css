@@ -53,7 +53,38 @@ body{
     display: flex;
     align-items: center;
     gap: 14px;
+}
+.brand-home{
+    display: flex;
+    align-items: center;
+    gap: 14px;
     text-decoration: none;
+}
+.brand-home:hover h1{
+    color: #668bbd;
+}
+.brand-subtitle{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.brand-subtitle p{
+    color: #52799d;
+    margin: 0;
+    font-size: 12px;
+}
+.brand-subtitle a{
+    color: #52799d;
+    font-size: 12px;
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: #0877b9;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+}
+.brand-subtitle a:hover{
+    color: #0877b9;
+    text-decoration-thickness: 2px;
 }
 .brand-icon{
     width: 55px;
@@ -72,14 +103,6 @@ body{
     font-weight: 800;
     letter-spacing: -1.8px;
 }
-.brand p{
-    color: #52799d;
-    margin: 2px 0 0;
-    font-size: 12px;
-}
-.brand p span{
-    margin: 0 5px;
-}
 .vlogs-layout{
     display: grid;
     grid-template-columns: 330px minmax(0, 1fr);
@@ -90,6 +113,8 @@ body{
 }
 
 .sidebar{
+    display: flex;
+    flex-direction: column;
     height: 100%;
     min-height: 0;
     box-sizing: border-box;
@@ -100,25 +125,10 @@ body{
     padding: 25px;
     box-shadow: 0 9px 30px rgba(65, 90, 120, 0.08);
 }
-.back-link{
-    color: #7186a4;
-    text-decoration: none;
-    font-size: 12px;
-    transition: color 0.2s;
-}
-.back-link:hover{
-    color: #3676a9;
-}
 .sidebar-content{
     display: flex;
     flex-direction: column;
     padding: 15px 0;
-}
-.eyebrow{
-    font-size: 9px;
-    letter-spacing: 2px;
-    font-weight: 700;
-    color: #9a9ab0;
 }
 .sidebar h1{
     font-size: 46px;
@@ -132,14 +142,6 @@ body{
     color: #d69bb3;
     font-size: 30px;
     margin-left: 5px;
-}
-.sidebar h2{
-    font-size: 34px;
-    line-height: 1.05;
-    letter-spacing: -1.4px;
-    color: #3676a9;
-    margin: 0;
-    font-weight: 800;
 }
 .subtitle{
     font-size: 13px;
@@ -220,17 +222,11 @@ body{
     justify-content: space-between;
     margin-bottom: 25px;
 }
-.reels-heading .eyebrow{
-    margin-bottom: 7px;
-}
 .reels-heading h2{
     font-size: 32px;
     color: #557eae;
     margin: 0;
     letter-spacing: -1px;
-}
-.reels-heading h2 span{
-    color: #d69bb3;
 }
 
 
@@ -287,50 +283,6 @@ body{
 .see-more:hover{
     background: #5279a9;
     transform: translateY(-2px);
-}
-.reel-placeholders{
-    aspect-ratio: 9 / 16;
-    width: 100%;
-    border-radius: 16px;
-    background: linear-gradient(145deg, #dce8f7 #f1dfe9);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.25s;
-}
-.reel-card:nth-child(4n + 2) .reel-placeholder{
-    background: linear-gradient(145deg, #f4dfe8, #e9e3f4);
-}
-.reel-card:nth-child(4n + 3) .reel-placeholder{
-    background: linear-gradient(145deg, #dcebdc, #e4e9f5);
-}
-.reel-card:nth-child(4n + 4) .reel-placeholder{
-    background: linear-gradient(145deg, #e9e1f3, #dcebf0);
-}
-.reel-placeholder:hover{
-    transform: translateY(-4px);
-}
-.play-icon{
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.55);
-    color: #7888a8;
-    font-size: 17px;
-    padding-left: 3px;
-}
-.reel-label{
-    position: absolute;
-    bottom: 15px;
-    left: 15px;
-    font-size: 10px;
-    color: #71809a;
-    letter-spacing: 1px;
-    text-transform: uppercase;
 }
 
 @media(max-width: 750px) {

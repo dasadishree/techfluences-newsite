@@ -31,9 +31,25 @@
 .brand{
     display: flex;
     align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.brand-home{
+    display: flex;
+    align-items: center;
     gap: 14px;
     color: #0876b7;
     text-decoration: none;
+}
+.brand-home h1{
+    margin: 0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    transition: color 0.2s ease;
+}
+.brand-home:hover h1{
+    color: #527bb9;
 }
 .brand-icon{
     width: 65px;
@@ -45,16 +61,20 @@
     color: white; 
     font-size: 38px;
 }
-.brand h1{
-    margin: 0;
-    font-size: 34px;
-    font-weight: 800;
-    letter-spacing: -1.5px;
+.personal-link{
+    color: #0876b7;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: #0876b7;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease;
 }
-.brand p{
-    margin: -2px 0 0;
-    font-size: 15px;
-    font-weight: 700;
+.personal-link:hover{
+    color: #527bb9;
+    text-decoration-thickness: 2px;
 }
 .archive-header > h2{
     margin: 0;
@@ -137,4 +157,7 @@
 .archive-card:hover .card-arrow{
     opacity: 1;
     transform: translate(0, 0);
+}
+.archive-notice{
+    text-align: center;
 }

@@ -96,24 +96,32 @@
 <main class="archive-page">
     <div class="archive-content">
         <header class="archive-header">
-            <a href="/" class="brand">
-                <div class="brand-icon">✳</div>
-                <div>
-                    <h1>techfluences</h1>
-                    <p>adishree's blog</p>
-                </div>
-            </a>
+            <div class="brand">
+                    <a href="/" class="brand-home">
+                        <div class="brand-icon">✳</div>
+                        <div>
+                            <h1>techfluences</h1>
+                        </div>
+                    </a>
+
+                    <div class="brand-subtitle">
+                        <p>adishree's blog →</p>
+                        <a href="https://dasadishree.me" target="_blank" rel="noopener noreferrer">
+                            see my personal site
+                        </a>
+                    </div>
+            </div>
+
             <h2>ARCHIVE</h2>
         </header>
 
-        <p align="center">Please excuse any missing files / screenshots, they have been lost to time since this is an archive of old Techfluences content!</p>
+        <p class="archive-notice">Please excuse any missing files / screenshots, they have been lost to time since this is an archive of old Techfluences content!</p>
 
         <section class="archive-grid">
-            {#each archiveItems as item, i}
+            {#each archiveItems as item}
             <a 
                 class="archive-card"
                 href={item.link}
-                target="_blank"
                 rel="noreferrer"
                 aria-label={`Open ${item.title}`} 
             >

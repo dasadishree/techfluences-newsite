@@ -1,5 +1,5 @@
 <script>
-    import { blogs } from '$lib/blogs.js';
+    import { blogs } from '#lib/blogs.js';
     import './page.css';
 </script>
 
@@ -10,14 +10,22 @@
 
 <main class="blogs-page">
     <div class="blogs-container">
-        <header class="blogs-container">
-            <a href="/" class="brand">
-                <span class="brand-icon">✳</span>
-                <span>
-                    <strong>techfluences</strong>
-                    <small>adishree's blogs</small>
-                </span>
-            </a>
+        <header class="blogs-header">
+            <div class="brand">
+                    <a href="/" class="brand-home">
+                        <div class="brand-icon">✳</div>
+                        <div>
+                            <h1>techfluences</h1>
+                        </div>
+                    </a>
+
+                    <div class="brand-subtitle">
+                        <p>adishree's blog →</p>
+                        <a href="https://dasadishree.me" target="_blank" rel="noopener noreferrer">
+                            see my personal site
+                        </a>
+                    </div>
+            </div>
 
             <h1>BLOGS</h1>
         </header>
@@ -34,6 +42,6 @@
                 </a>
             {/each}
         </section>
-        
+
     </div>
 </main>

@@ -24,9 +24,23 @@
 .brand{
     display: flex;
     align-items: center;
+    gap: 20px;
+}
+.brand-home{
+    display: flex;
+    align-items: center;
     gap: 13px;
     text-decoration: none;
+}
+.brand-home h1{
+    margin: 0;
+    font-size: 27px;
+    font-weight: 800;
     color: #0877b9;
+    transition: color 0.2s ease;
+}
+.brand-home:hover h1{
+    color: #527bb9;
 }
 .brand-icon{
     width: 65px;
@@ -37,15 +51,31 @@
     place-items: center;
     font-size: 38px;
 }
-.brand strong{
-    display: block;
-    font-size: 27px;
-    font-weight: 800;
+.brand-subtitle{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
 }
-.brand small{
-    display: block;
-    font-size: 15px;
-    font-weight: 700;
+.brand-subtitle p{
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0877b9;
+}
+.brand-subtitle a{
+    color: #0877b9;
+    font-size: 12px;
+    font-weight: 600; 
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: #0877b9;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: color 0.2s ease;
+}
+.brand-subtitle a:hover{
+    color: #527bb9;
+    text-decoration-thickness: 2px;
 }
 .blogs-header h1{
     color: #0877b9;
@@ -131,8 +161,5 @@
     }
     .blogs-header h1{
         font-size: 25px;
-    }
-    .brand strong{
-        font-size: 21px;
     }
 }

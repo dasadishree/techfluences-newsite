@@ -1,30 +1,30 @@
 export const blogs = [
     {
         slug: 'my-first-blog',
-        title: 'Your First Blog Title',
+        title: 'Blog Coming Soon',
         date: 'December 2026',
-        category: 'Technology',
-        coverImage: '/images/blogs/cover1.png',
+        category: 'COMING SOON',
+        coverImage: '/images/blogs/cover1.jpeg',
 
         images: [
-            '/images/blogs/1/1.png',
-            '/images/blogs/1/2.png',
+            '/images/blogs/1/1.jpeg',
+            '/images/blogs/1/2.jpeg',
         ],
 
-        intro: '',
+        intro: 'COMING SOON',
         
         sections: [
             {
-                heading: '',
+                heading: 'Blog Coming Soon',
                 paragraphs: [
-                    '',
-                    '',
+                    'Soon I will start writing up blogs to put on this website!',
+                    'They will be like written forms of my video day-in-the-lives and thoughts.',
                 ],
             },
             {
-                heading: '',
+                heading: 'Stay tuned!',
                 paragraphs: [
-                    '',
+                    'Stay connected with @techfluences !',
                 ],
             },
         ],
